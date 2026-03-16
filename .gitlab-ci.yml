@@ -1,1 +1,15 @@
-image: cirrusci/flutter:stable stages:   - build build_debug_apk:   stage: build   script:     - flutter pub get     - flutter build apk --debug   artifacts:     paths:       - build/app/outputs/flutter-apk/app-debug.apk build_release_apk:   stage: build   script:     - flutter pub get     - flutter build apk --release   artifacts:     paths:       - build/app/outputs/flutter-apk/app-release.apk
+image: cirrusci/flutter:stable
+
+stages:
+  - build
+
+before_script:
+  - flutter pub get
+
+build_apk:
+  stage: build
+  script:
+    - flutter build apk --debug
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/app-debug.apk
